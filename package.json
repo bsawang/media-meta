@@ -1,0 +1,15 @@
+{
+  "name": "media-meta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "跨项目媒体文件私有元数据内嵌规范与零依赖参考实现",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs"
+  }
+}
