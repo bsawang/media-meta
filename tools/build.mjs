@@ -18,6 +18,7 @@ const ORDER = [
   "carriers/id3.js",
   "carriers/aac.js",
   "carriers/ts.js",
+  "range.js",
   "index.js",
 ];
 

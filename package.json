@@ -5,6 +5,7 @@
   "type": "module",
   "description": "跨项目媒体文件私有元数据内嵌规范与零依赖参考实现",
   "main": "src/index.js",
+  "types": "src/index.d.ts",
   "exports": {
     ".": "./src/index.js"
   },

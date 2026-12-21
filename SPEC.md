@@ -150,6 +150,8 @@
 ```js
 detectFormat(bytes): "jpeg"|"png"|"webp"|"isobmff"|"mp3"|"aac"|"ts"|null
 readMeta(bytes, format?): { version, flags, data } | null
+readMetaFromRange(source, format?): Promise<{ version, flags, data } | null>
+  // source = { size, read(offset, length) => Uint8Array | Promise<Uint8Array> }，大文件按需读取
 writeMeta(bytes, data, { format?, version?, flags? }): Uint8Array
 trailingMeta(format, data, { version?, flags? }): Uint8Array  // 仅 isobmff / aac / ts
 encodeEnvelope(data, opts?): Uint8Array
@@ -158,7 +160,7 @@ tryDecodeEnvelope(bytes): { version, flags, data } | null
 normalizeFields(data): Array<{ key, label, type, group, value }>  // 标准字段表清洗，非法项跳过
 ```
 
-- `bytes` 一律为 `Uint8Array`。
+- `bytes` 一律为 `Uint8Array`；`source` 为 `{ size, read(offset, length) }` 的按需读取接口（同步/异步均可），`readMetaFromRange` 只读取定位私有块所需的片段。
 - `writeMeta` 对图片 / MP3 返回整文件新字节（内存改写）；对 ISOBMFF / AAC / TS 也支持整文件调用，但大文件建议只用 `trailingMeta` 取追加字节。
 - IIFE 产物导出为全局 `VDLMeta` 对象，方法名相同。
 

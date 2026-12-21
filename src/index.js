@@ -7,6 +7,7 @@ import { isobmffRead, isobmffWrite, isobmffTrailing, VDLM_UUID } from "./carrier
 import { id3Read, id3Write, ID3_OWNER } from "./carriers/id3.js";
 import { aacRead, aacWrite, aacTrailing } from "./carriers/aac.js";
 import { tsRead, tsWrite, tsTrailing, VDLM_TS_PID } from "./carriers/ts.js";
+import { readMetaFromRange } from "./range.js";
 
 const DETECT_PNG_SIG = [0x89, 0x50, 0x4e, 0x47];
 
@@ -75,6 +76,7 @@ export {
   tryDecodeEnvelope,
   decodeEnvelope,
   normalizeFields,
+  readMetaFromRange,
   MAGIC,
   ENVELOPE_VERSION,
   VDLM_UUID,
